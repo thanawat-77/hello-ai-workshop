@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello AI Workshop</title>
+<style>
+  :root { --bg: #f7f7f5; --text: #1f2328; --muted: #57606a; --accent: #2563eb; --card: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181c; --text: #e6e6e6; --muted: #9aa0a6; --accent: #60a5fa; --card: #1f2227; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+         background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif; }
+  main { background: var(--card); max-width: 520px; width: 100%; padding: 32px 24px;
+         border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.08); text-align: center; }
+  h1 { margin: 0 0 12px; font-size: 1.8rem; }
+  p { margin: 0 0 24px; color: var(--muted); line-height: 1.6; }
+  #message { color: var(--text); font-weight: 600; min-height: 1.6em; }
+  button { font: inherit; font-weight: 600; padding: 12px 24px; border: 0; border-radius: 10px;
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button:hover { opacity: .9; }
+  footer { margin-top: 24px; font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hello AI Workshop</h1>
+  <p>ยินดีต้อนรับสู่เวิร์กช็อปทดลองใช้ AI สำหรับงานบัญชีและออดิท</p>
+  <p id="message">กดปุ่มด้านล่างเพื่อเริ่มต้น</p>
+  <button id="btn" type="button">กดฉันสิ</button>
+  <footer>หน้าเว็บทดลอง · ข้อความทั้งหมดเป็นข้อมูลสมมติ</footer>
+</main>
+<script>
+  const msgs = ["สวัสดี! คุณกดปุ่มแล้ว 🎉", "AI พร้อมช่วยงานเอกสารของคุณ", "ขอบคุณที่ร่วมเวิร์กช็อป"];
+  let i = 0;
+  document.getElementById("btn").addEventListener("click", () => {
+    document.getElementById("message").textContent = msgs[i % msgs.length];
+    i++;
+  });
+</script>
+</body>
+</html>
